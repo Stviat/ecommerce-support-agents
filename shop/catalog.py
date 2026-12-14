@@ -1,0 +1,21 @@
+"""Fictional products, prices in yuan. IDs map to the cells in the product sheet."""
+PRODUCTS = [
+    dict(id="p1", name="Mono Pro", kind="头戴式", price=459, color="曜石黑", anc=True, battery=50, weight=246,
+         tags=["通勤", "办公", "降噪"], desc="包耳设计搭配柔软织物耳垫，隔开通勤路上的嘈杂。支持主动降噪和双设备连接。"),
+    dict(id="p2", name="Cloud Buds", kind="入耳式", price=329, color="云朵白", anc=True, battery=32, weight=5,
+         tags=["通勤", "轻巧", "降噪"], desc="轻巧的入耳式设计，附三种尺寸耳塞。开启通透模式，随时听见车站广播。"),
+    dict(id="p3", name="Pebble Mini", kind="音箱", price=239, color="薄荷绿", anc=False, battery=18, weight=335,
+         tags=["户外", "便携", "露营"], desc="柔和的织物外壳，自带便携挂绳。生活防泼水，适合带去草地野餐。"),
+    dict(id="p4", name="Aero Max", kind="头戴式", price=799, color="云雾蓝", anc=True, battery=60, weight=228,
+         tags=["旅行", "办公", "降噪"], desc="轻盈的金属支架配合透气耳垫，自适应降噪会根据环境调整强度。适合长途旅行和专注办公。"),
+    dict(id="p5", name="Pulse Lite", kind="入耳式", price=269, color="深海蓝", anc=True, battery=30, weight=4.6,
+         tags=["游戏", "通勤", "降噪"], desc="开启低延迟模式，让画面与声音更同步。支持主动降噪和触控切歌。"),
+    dict(id="p6", name="Loop Fit", kind="开放式", price=389, color="珊瑚橙", anc=False, battery=35, weight=8,
+         tags=["运动", "跑步", "户外"], desc="柔韧耳挂贴合耳廓，跑步时保持稳定。开放设计让你听见周围的车声和脚步声。"),
+    dict(id="p7", name="Echo One", kind="音箱", price=499, color="炭灰黑", anc=False, battery=24, weight=610,
+         tags=["居家", "低音", "桌面"], desc="环绕式出音，低音厚实。小巧的直立机身能放在客厅书架和办公桌一角。"),
+    dict(id="p8", name="Mellow", kind="头戴式", price=359, color="燕麦白", anc=False, battery=42, weight=189,
+         tags=["办公", "轻巧", "居家"], desc="柔软的头梁分散压力，温润的配色适合日常穿搭。可折叠收纳，随身携带更轻松。"),
+    dict(id="p9", name="Arc Air", kind="开放式", price=429, color="暮光紫", anc=False, battery=36, weight=7,
+         tags=["运动", "骑行", "跑步"], desc="轻巧弧形耳挂，耐汗易清洁。开放式听音，散步和运动时不堵塞耳道。"),
+]

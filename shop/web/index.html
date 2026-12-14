@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>声屿 Soundbay · 耳机与音箱</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232e60f5'/%3E%3Cpath d='M6 18V14M11 24V9M16 21V5M21 25V11M26 18V14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/shop.css">
+<script defer src="/assets/shop.js"></script>
+</head>
+<body>
+<header><div class="top wrap">
+<button class="logo" data-do="home" aria-label="声屿商城首页"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 21v-6m8 13V9m8 15V4m8 27V12m8 10v-7" stroke="currentColor" stroke-width="5.7" stroke-linecap="round"/></svg>声屿</button>
+<nav><button data-do="home">商城首页</button><button data-do="orders">我的订单</button><button data-do="likes">我的收藏</button></nav>
+<label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索耳机、音箱" aria-label="搜索商品"></label>
+<button class="bag" data-do="cart"><span data-icon="bag"></span>购物车<span id="count">0</span></button>
+</div></header>
+<div class="wrap layout">
+<main id="main"><p>正在加载商品…</p></main>
+<aside id="assistant" aria-label="智能客服">
+<div class="chat-head"><span class="mark" data-icon="spark"></span><b>智能客服</b>
+<button class="mode" id="mode" data-do="about">本地演示</button>
+<button class="ic" title="新对话" aria-label="新对话" data-do="clear"><span data-icon="edit"></span></button>
+<button class="ic" title="收起客服" aria-label="收起客服" data-do="collapse"><span data-icon="close"></span></button></div>
+<div id="messages" aria-live="polite"></div>
+<div class="composer">
+<div id="shortcuts"></div>
+<form id="ask"><textarea maxlength="500" rows="2" id="question" placeholder="想买什么？问问小屿…" aria-label="给智能客服发消息"></textarea>
+<div><button type="button" class="link" data-do="sample"><span data-icon="zap"></span>试试多任务</button>
+<button aria-label="发送消息" id="send"><span data-icon="up"></span></button></div></form>
+</div>
+</aside>
+</div>
+<button id="launcher" data-do="open-chat"><span data-icon="spark"></span>智能客服</button>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

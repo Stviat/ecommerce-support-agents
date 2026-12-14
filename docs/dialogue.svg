@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="370" viewBox="0 0 1120 370" role="img" aria-labelledby="title desc">
+  <title id="title">三轮对话中的退货和选购</title>
+  <desc id="desc">用户提出退旧选新。按收货地点选定送到学校的 Mono Pro，再按推荐顺序选定 Cloud Buds。确认前购物车与退货记录保持不变。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #152641; font-size: 20px }
+    .head { font-weight: 650; font-size: 19px }
+    .small { font-size: 17px; fill: #536987 }
+    .num { fill: #3462bd; font-weight: 700; font-size: 16px; text-anchor: middle }
+    .return { fill: #08695b; font-weight: 650 }
+    .shop { fill: #2a51b9; font-weight: 650 }
+    .line { stroke: #dfe6ef; stroke-width: 1.3 }
+  </style>
+  <rect width="1118" height="368" x="1" y="1" rx="20" fill="#fafcfe" stroke="#d7e0ec"/>
+  <rect x="405" y="16" width="320" height="295" rx="14" fill="#eaf7f4"/>
+  <rect x="738" y="16" width="365" height="295" rx="14" fill="#edf3ff"/>
+  <path d="M24 64H1092M24 152H1092M24 228H1092" class="line"/>
+  <text x="74" y="48" class="head">用户消息</text>
+  <text x="428" y="48" class="head return">售后 · 按订单明细定位</text>
+  <text x="761" y="48" class="head shop">购物 · 按推荐顺序定位</text>
+  <g fill="#e7eefc"><circle cx="43" cy="107" r="18"/><circle cx="43" cy="190" r="18"/><circle cx="43" cy="269" r="18"/></g>
+  <text x="43" y="113" class="num">1</text>
+  <text x="43" y="196" class="num">2</text>
+  <text x="43" y="275" class="num">3</text>
+  <text x="74" y="99">帮我退之前的耳机，再推荐</text>
+  <text x="74" y="128">两款 500 元以内的降噪耳机</text>
+  <text x="428" y="99">有两副 Mono Pro 可退</text>
+  <text x="428" y="127" class="small">追问送到学校还是家里</text>
+  <text x="761" y="99">1　Pulse Lite　　¥269</text>
+  <text x="761" y="128">2　Cloud Buds　 ¥329</text>
+  <text x="74" y="197">退学校那副</text>
+  <text x="428" y="197">选中送到学校的那副</text>
+  <text x="761" y="197">保留两款新品的推荐顺序</text>
+  <text x="74" y="261">第二款加入购物车，</text>
+  <text x="74" y="289">之前那个继续退</text>
+  <text x="428" y="262" class="return">Mono Pro</text>
+  <text x="428" y="290" class="small">等待确认退货</text>
+  <text x="761" y="262" class="shop">Cloud Buds</text>
+  <text x="761" y="290" class="small">等待确认加购</text>
+  <circle cx="42" cy="339" r="5" fill="#4267cc"/>
+  <text x="60" y="345" class="small">两项操作分别确认。此时购物车仍为空，也没有生成退货申请。</text>
+</svg>
