@@ -6,11 +6,13 @@
 
 [快速开始](#快速开始) · [对话示例](#对话示例) · [工作原理](#工作原理) · [测试与验证](#测试与验证) · [使用指南](shop/README.md)
 
-![三轮退旧选新示例。退货指向送到学校的 Mono Pro，第二款新品指向 Cloud Buds，两项分别等待确认。](docs/dialogue.svg)
+![商城实拍，右侧客服同时追问旧耳机的收货地点，并推荐两款预算内的降噪耳机](docs/storefront.png)
+
+*本页截图来自本地离线模式，使用系统生成的示例订单。点击客服回复中的「处理过程」可查看角色分工和筛选条件。*
 
 ## 快速开始
 
-下载仓库后，在项目根目录用 Python 3.12 创建并激活虚拟环境。
+下载 [v0.1.0 源码包](https://github.com/Stviat/ecommerce-support-agents/releases/download/v0.1.0/ecommerce-support-agents-v0.1.0.zip) 并解压，或克隆仓库。在项目根目录用 Python 3.12 创建并激活虚拟环境。
 
 **Windows PowerShell**
 
@@ -58,7 +60,13 @@ python -m shop --open --live
 第二款加入购物车，之前那个继续退
 ```
 
-第三轮应同时出现两项建议。点“加入购物车”只会添加 **Cloud Buds**，送到学校的 **Mono Pro** 仍需单独确认退货。[查看接口测试](shop/test_app.py)
+第三轮同时出现两项建议。点「加入购物车」只会添加 **Cloud Buds**。点「确认退货 · 学校」会先打开 **Mono Pro** 的核对窗口，核对订单和金额后才能提交。
+
+| 第三轮的两项建议 | 打开退货核对窗口 |
+| --- | --- |
+| ![学校那副对应旧订单，第二款对应 Cloud Buds](docs/actions.png) | ![核对同一笔学校订单，模拟退款 459 元，尚未提交](docs/check-return.png) |
+
+[查看三轮对话示意图](docs/dialogue.svg) · [查看接口测试](shop/test_app.py)
 
 还可以点“新对话”，分别试这两种情况。
 
@@ -67,7 +75,7 @@ python -m shop --open --live
 | 放宽品类 | 先说“帮我挑一个绿色耳机，价格不要太高”，再说“那不只是耳机了，音箱也行” | 保留绿色，只推荐薄荷绿的 Pebble Mini |
 | 改变收藏 | 收藏 Pebble Mini 和 Loop Fit，发送“帮我把我喜欢的两件加入购物车”，确认前再取消一颗红心 | 先显示合计 628 元。取消收藏后，原来的批量确认失效 |
 
-[更多对话与操作说明](shop/README.md) · [商城界面预览](docs/storefront.png)
+[更多对话与操作说明](shop/README.md)
 
 ## 工作原理
 
@@ -87,9 +95,17 @@ python -m shop --open --live
 
 [偏好管理](shop/preferences.py) 负责合并或撤销预算、颜色和品类等条件。[商品指代](shop/references.py) 根据最近两批推荐解析“第二款”“之前那款白色的”。历史订单另行记录，换一批推荐不会改掉待退明细。
 
+| 退旧选新时，购物角色排除待退商品 | 用户放宽品类后，仍保留绿色和低价优先 |
+| --- | --- |
+| ![主控分配给售后、咨询和购物，按降噪和预算筛选两款新品](docs/handoff.png) | ![把耳机范围扩展至音箱后，只推荐薄荷绿 Pebble Mini](docs/preferences.png) |
+
 ### 确认与写入
 
 [接口层](shop/app.py) 核对会话版本。批量加购还会核对操作编号和收藏集合。[存储层](shop/store.py) 用一次 SQLite 事务加入整批商品，任意一款超过数量上限就整体回滚。退货时重新检查资格，重复提交同一笔有效申请可取回原回执。
+
+| 两件收藏合计 628 元，等待确认 | 取消 Loop Fit 的红心后，原确认失效 |
+| --- | --- |
+| ![客服展示两件收藏和确认加购按钮，本轮模型调用为零](docs/favorites.png) | ![收藏已变化，确认按钮替换为重新核对收藏](docs/favorites-changed.png) |
 
 ## 测试与验证
 
